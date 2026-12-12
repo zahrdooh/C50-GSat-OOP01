@@ -136,6 +136,70 @@ public struct Shipment
 
 }
 
+//question5
+
+public struct DeliveryCenter
+{
+    // Private array to store 10 shipments
+    private Shipment[] shipments;
+
+    // Constructor
+    public DeliveryCenter()
+    {
+        shipments = new Shipment[10];
+    }
+
+    // First Indexer: Integer
+    public Shipment this[int index]
+    {
+        get
+        {
+            if (index >= 0 && index < 10)
+                return shipments[index];
+
+            return default;
+        }
+
+        set
+        {
+            if (index >= 0 && index < 10)
+                shipments[index] = value;
+        }
+    }
+
+    // Second Indexer: String
+    public Shipment this[string trackingCode]
+    {
+        get
+        {
+            for (int i = 0; i < 10; i++)
+            {
+                if (shipments[i].TrackingCode == trackingCode)
+                {
+                    return shipments[i];
+                }
+            }
+
+            return default;
+        }
+    }
+
+    // AddShipment Method
+    public bool AddShipment(Shipment shipment)
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            if (string.IsNullOrWhiteSpace(shipments[i].TrackingCode))
+            {
+                shipments[i] = shipment;
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
 
 //public struct DeliveryAddress
 //{
@@ -399,21 +463,64 @@ namespace C50_GSat_OOP01
 
             #endregion
             #region part2-2-3
-            DeliveryAddress address = new DeliveryAddress(
-              "Gaziantep", "Ataturk Street", 15
-              );
+            //DeliveryAddress address = new DeliveryAddress(
+            //  "Gaziantep", "Ataturk Street", 15
+            //  );
 
-            Shipment shipment = new Shipment(
-                "TR123", "Books", 10, 20m, address
-            );
+            //Shipment shipment = new Shipment(
+            //    "TR123", "Books", 10, 20m, address
+            //);
 
-            // Update Delivery Fee
-            shipment.UpdateDeliveryFee(30m);
+            //// Update Delivery Fee
+            //shipment.UpdateDeliveryFee(30m);
 
-            // Print Shipment
-            shipment.PrintShipment();
+            //// Print Shipment
+            //shipment.PrintShipment();
             #endregion
+            #region question5
+            // Create Address
+                DeliveryAddress address = new DeliveryAddress(
+                    "Gaziantep", "Ataturk Street", 15
+                );
 
+                // Create Shipments
+                Shipment s1 = new Shipment("TR123");
+
+                Shipment s2 = new Shipment(
+                    "TR456",
+                    "Books",
+                    10,
+                    20m,
+                    address
+                );
+
+                // Create DeliveryCenter
+                DeliveryCenter center = new DeliveryCenter();
+
+                // Add Shipments
+                Console.WriteLine(center.AddShipment(s1));
+                Console.WriteLine(center.AddShipment(s2));
+
+                // Integer Indexer
+                Shipment result1 = center[0];
+
+                Console.WriteLine("\nShipment at index 0:");
+                result1.PrintShipment();
+
+                // String Indexer
+                Shipment result2 = center["TR456"];
+
+                Console.WriteLine("\nSearch by Tracking Code:");
+                result2.PrintShipment();
+
+                // Replace shipment at index 0
+                center[0] = s2;
+
+                Console.WriteLine("\nAfter replacing:");
+                center[0].PrintShipment();
+            
+
+            #endregion
         }
     }
 }
