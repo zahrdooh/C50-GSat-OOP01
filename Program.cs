@@ -443,6 +443,7 @@ namespace C50_GSat_OOP01
 
 
             #endregion
+
             #region part2-2-2
             //            Shipment shipment1 = new Shipment("TR123");
 
@@ -462,6 +463,7 @@ namespace C50_GSat_OOP01
             //            );
 
             #endregion
+
             #region part2-2-3
             //DeliveryAddress address = new DeliveryAddress(
             //  "Gaziantep", "Ataturk Street", 15
@@ -477,50 +479,158 @@ namespace C50_GSat_OOP01
             //// Print Shipment
             //shipment.PrintShipment();
             #endregion
+
             #region question5
             // Create Address
-                DeliveryAddress address = new DeliveryAddress(
+            //DeliveryAddress address = new DeliveryAddress(
+            //    "Gaziantep", "Ataturk Street", 15
+            //);
+
+            //// Create Shipments
+            //Shipment s1 = new Shipment("TR123");
+
+            //Shipment s2 = new Shipment(
+            //    "TR456",
+            //    "Books",
+            //    10,
+            //    20m,
+            //    address
+            //);
+
+            //// Create DeliveryCenter
+            //DeliveryCenter center = new DeliveryCenter();
+
+            //// Add Shipments
+            //Console.WriteLine(center.AddShipment(s1));
+            //Console.WriteLine(center.AddShipment(s2));
+
+            //// Integer Indexer
+            //Shipment result1 = center[0];
+
+            //Console.WriteLine("\nShipment at index 0:");
+            //result1.PrintShipment();
+
+            //// String Indexer
+            //Shipment result2 = center["TR456"];
+
+            //Console.WriteLine("\nSearch by Tracking Code:");
+            //result2.PrintShipment();
+
+            //// Replace shipment at index 0
+            //center[0] = s2;
+
+            //Console.WriteLine("\nAfter replacing:");
+            //center[0].PrintShipment();
+
+
+            #endregion
+
+            #region question6
+
+                // a) Create DeliveryCenter
+                DeliveryCenter center = new DeliveryCenter();
+
+                // b) Read data for three shipments
+                for (int i = 0; i < 3; i++)
+                {
+                    Console.WriteLine("\nEnter Shipment " + (i + 1) + " Information:");
+
+                    Console.Write("Tracking Code: ");
+                    string trackingCode = Console.ReadLine();
+
+                    Console.Write("Description: ");
+                    string description = Console.ReadLine();
+
+                    Console.Write("Weight: ");
+                    double weight = double.Parse(Console.ReadLine());
+
+                    Console.Write("Delivery Fee: ");
+                    decimal deliveryFee = decimal.Parse(Console.ReadLine());
+
+                    Console.Write("City: ");
+                    string city = Console.ReadLine();
+
+                    Console.Write("Street: ");
+                    string street = Console.ReadLine();
+
+                    Console.Write("Building Number: ");
+                    int buildingNumber = int.Parse(Console.ReadLine());
+
+                    // Create DeliveryAddress
+                    DeliveryAddress address = new DeliveryAddress(
+                        city, street, buildingNumber
+                    );
+
+                    // c) Create Shipment
+                    Shipment shipment = new Shipment(
+                        trackingCode,
+                        description,
+                        weight,
+                        deliveryFee,
+                        address
+                    );
+
+                    // Add Shipment to DeliveryCenter
+                    bool added = center.AddShipment(shipment);
+
+                    if (added)
+                        Console.WriteLine("Shipment added successfully!");
+                    else
+                        Console.WriteLine("Delivery Center is full!");
+                }
+
+                // d) Print three shipments using integer indexer
+                Console.WriteLine("\n===== ALL SHIPMENTS =====");
+
+                for (int i = 0; i < 3; i++)
+                {
+                    Console.WriteLine("\nShipment " + (i + 1));
+                    center[i].PrintShipment();
+                }
+
+                // e) Ask user for tracking code
+                Console.Write("\nEnter Tracking Code to search: ");
+                string searchCode = Console.ReadLine();
+
+                // f) Search using string indexer
+                Shipment found = center[searchCode];
+
+                // g) Print if found
+                if (!string.IsNullOrWhiteSpace(found.TrackingCode))
+                {
+                    Console.WriteLine("\nShipment Found:");
+                    found.PrintShipment();
+                }
+                else
+                {
+                    Console.WriteLine("Shipment not found.");
+                }
+
+                // h) Demonstrate DeliveryAddress copy behavior
+                Console.WriteLine("\n===== STRUCT COPY DEMONSTRATION =====");
+
+                DeliveryAddress address1 = new DeliveryAddress(
                     "Gaziantep", "Ataturk Street", 15
                 );
 
-                // Create Shipments
-                Shipment s1 = new Shipment("TR123");
+                // Copy address1 into address2
+                DeliveryAddress address2 = address1;
 
-                Shipment s2 = new Shipment(
-                    "TR456",
-                    "Books",
-                    10,
-                    20m,
-                    address
-                );
+                // Modify the copy
+                address2.City = "Istanbul";
+                address2.Street = "Taksim Street";
+                address2.BuildingNumber = 25;
 
-                // Create DeliveryCenter
-                DeliveryCenter center = new DeliveryCenter();
+                // Print original
+                Console.WriteLine("\nOriginal Address:");
+                Console.WriteLine(address1.GetFullAddress());
 
-                // Add Shipments
-                Console.WriteLine(center.AddShipment(s1));
-                Console.WriteLine(center.AddShipment(s2));
-
-                // Integer Indexer
-                Shipment result1 = center[0];
-
-                Console.WriteLine("\nShipment at index 0:");
-                result1.PrintShipment();
-
-                // String Indexer
-                Shipment result2 = center["TR456"];
-
-                Console.WriteLine("\nSearch by Tracking Code:");
-                result2.PrintShipment();
-
-                // Replace shipment at index 0
-                center[0] = s2;
-
-                Console.WriteLine("\nAfter replacing:");
-                center[0].PrintShipment();
-            
+                // Print copy
+                Console.WriteLine("\nCopied Address:");
+                Console.WriteLine(address2.GetFullAddress());
+        
 
             #endregion
-        }
     }
+}
 }
