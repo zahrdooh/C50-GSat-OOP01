@@ -21,7 +21,93 @@ public struct DeliveryAddress
         return BuildingNumber + ", " + Street + ", " + City;
     }
 }
+public struct Shipment
+{
+    // Private Fields
+    private string trackingCode;
+    private string description;
+    private double weight;
+    private decimal deliveryFee;
 
+    // Destination Property
+    public DeliveryAddress Destination { get; set; }
+
+    // TrackingCode: Read Only
+    public string TrackingCode
+    {
+        get { return trackingCode; }
+    }
+
+    // Description: Read and Write with Validation
+    public string Description
+    {
+        get { return description; }
+        set
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+            {
+                description = value;
+            }
+        }
+    }
+
+    // Weight: Read and Write with Validation
+    public double Weight
+    {
+        get { return weight; }
+        set
+        {
+            if (value > 0)
+            {
+                weight = value;
+            }
+        }
+    }
+
+    // DeliveryFee: Public Get, Private Set
+    public decimal DeliveryFee
+    {
+        get { return deliveryFee; }
+        private set
+        {
+            if (value > 0)
+            {
+                deliveryFee = value;
+            }
+        }
+    }
+
+    // EstimatedCost: Calculated Property
+    public decimal EstimatedCost
+    {
+        get
+        {
+            return DeliveryFee + ((decimal)Weight * 5);
+        }
+    }
+
+    // Constructor
+    public Shipment(string trackingCode, string description,
+                    double weight, decimal deliveryFee,
+                    DeliveryAddress destination)
+    {
+        this.trackingCode = "";
+        this.description = "";
+        this.weight = 0;
+        this.deliveryFee = 0;
+
+        this.Destination = destination;
+
+        if (!string.IsNullOrWhiteSpace(trackingCode))
+        {
+            this.trackingCode = trackingCode;
+        }
+
+        Description = description;
+        Weight = weight;
+        DeliveryFee = deliveryFee;
+    }
+}
 namespace C50_GSat_OOP01
 
 {
@@ -92,16 +178,36 @@ namespace C50_GSat_OOP01
 
             #region question3
             // Create first variable
-            DeliveryAddress address1 =
-                new DeliveryAddress("Gaziantep", "Ataturk Street", 15);
+            //DeliveryAddress address1 =
+            //    new DeliveryAddress("Gaziantep", "Ataturk Street", 15);
 
-            // Copy address1 into address2
+            //// Copy address1 into address2
+            //DeliveryAddress address2 = address1;
+
+            //// Modify the copy
+            //address2.City = "Istanbul";
+            //address2.Street = "Taksim Street";
+            //address2.BuildingNumber = 25;
+
+            //// Print both addresses
+            //Console.WriteLine("Original Address:");
+            //Console.WriteLine(address1.GetFullAddress());
+
+            //Console.WriteLine("Copied Address:");
+            //Console.WriteLine(address2.GetFullAddress());
+            #endregion
+
+            #region part2-2
+            // Create DeliveryAddress
+            DeliveryAddress address1 = new DeliveryAddress(
+                "Gaziantep", "Ataturk Street", 15
+            );
+
+            // Copy the struct
             DeliveryAddress address2 = address1;
 
             // Modify the copy
             address2.City = "Istanbul";
-            address2.Street = "Taksim Street";
-            address2.BuildingNumber = 25;
 
             // Print both addresses
             Console.WriteLine("Original Address:");
@@ -109,8 +215,37 @@ namespace C50_GSat_OOP01
 
             Console.WriteLine("Copied Address:");
             Console.WriteLine(address2.GetFullAddress());
+
+
+            // Create Shipment
+            Shipment shipment1 = new Shipment(
+                "TR123",
+                "Electronic Products",
+                10,
+                20,
+                address1
+            );
+
+            // Print Shipment Information
+            Console.WriteLine("\n--- Shipment Information ---");
+
+            Console.WriteLine("Tracking Code: " + shipment1.TrackingCode);
+
+            Console.WriteLine("Description: " + shipment1.Description);
+
+            Console.WriteLine("Weight: " + shipment1.Weight);
+
+            Console.WriteLine("Delivery Fee: " + shipment1.DeliveryFee);
+
+            Console.WriteLine("Destination: " +
+                              shipment1.Destination.GetFullAddress());
+
+            Console.WriteLine("Estimated Cost: " + shipment1.EstimatedCost);
+        
+
+
             #endregion
 
-        }
+    }
     }
 }
