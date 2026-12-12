@@ -113,7 +113,29 @@ public struct Shipment
         Weight = weight;
         DeliveryFee = deliveryFee;
     }
+
+    // UpdateDeliveryFee Method
+    public void UpdateDeliveryFee(decimal newFee)
+    {
+        if (newFee > 0)
+        {
+            DeliveryFee = newFee;
+        }
+    }
+
+    // PrintShipment Method
+    public void PrintShipment()
+    {
+        Console.WriteLine("Tracking Code: " + TrackingCode);
+        Console.WriteLine("Description: " + Description);
+        Console.WriteLine("Weight: " + Weight);
+        Console.WriteLine("Delivery Fee: " + DeliveryFee);
+        Console.WriteLine("Destination: " + Destination.GetFullAddress());
+        Console.WriteLine("Estimated Cost: " + EstimatedCost);
+    }
+
 }
+
 
 //public struct DeliveryAddress
 //{
@@ -358,23 +380,38 @@ namespace C50_GSat_OOP01
 
             #endregion
             #region part2-2-2
-            Shipment shipment1 = new Shipment("TR123");
+            //            Shipment shipment1 = new Shipment("TR123");
 
 
+            //            DeliveryAddress address = new DeliveryAddress(
+            //    "Gaziantep",
+            //    "Ataturk Street",
+            //    15
+            //);
+
+            //            Shipment shipment2 = new Shipment(
+            //                "TR456",
+            //                "Books",
+            //                10,
+            //                20m,
+            //                address
+            //            );
+
+            #endregion
+            #region part2-2-3
             DeliveryAddress address = new DeliveryAddress(
-    "Gaziantep",
-    "Ataturk Street",
-    15
-);
+              "Gaziantep", "Ataturk Street", 15
+              );
 
-            Shipment shipment2 = new Shipment(
-                "TR456",
-                "Books",
-                10,
-                20m,
-                address
+            Shipment shipment = new Shipment(
+                "TR123", "Books", 10, 20m, address
             );
 
+            // Update Delivery Fee
+            shipment.UpdateDeliveryFee(30m);
+
+            // Print Shipment
+            shipment.PrintShipment();
             #endregion
 
         }
